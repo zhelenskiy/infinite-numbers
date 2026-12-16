@@ -28,24 +28,37 @@ jobs:
           - name: Linux x64
             os: ubuntu-latest
             run: ./kotlin test --platform linuxX64
-          - name: Wasm
+          - name: Android
+            os: ubuntu-latest
+            run: ./kotlin test --platform android
+          - name: JS and Wasm
             os: ubuntu-latest
             run: |
+              ./kotlin task :infinite-numbers:linkJsTest
               ./kotlin build --platform wasmJs --platform wasmWasi
-              node .github/run-wasm-tests.mjs wasmJs wasmWasi
+              node .github/run-web-tests.mjs js wasmJs wasmWasi
           - name: Windows x64
             os: windows-latest
             run: ./kotlin.bat test --platform mingwX64
           - name: macOS arm64
             os: macos-latest
             run: ./kotlin test --platform macosArm64
+          - name: iOS simulator
+            os: macos-latest
+            run: ./kotlin test --platform iosSimulatorArm64
+          - name: tvOS simulator
+            os: macos-latest
+            run: ./kotlin test --platform tvosSimulatorArm64
+          - name: watchOS simulator
+            os: macos-latest
+            run: ./kotlin test --platform watchosSimulatorArm64
           - name: Build all platforms
             os: macos-latest
             run: ./kotlin build
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
-        if: matrix.name == 'Wasm'
+        if: matrix.name == 'JS and Wasm'
         with:
           node-version: 26
       - uses: actions/cache@v6
@@ -58,3 +71,38 @@ jobs:
           key: kotlin-${{ matrix.name }}-${{ hashFiles('kotlin', 'module.yaml', 'gradle/libs.versions.toml') }}
           restore-keys: kotlin-${{ matrix.name }}-
       - run: ${{ matrix.run }}
+
+  # The Kotlin/Native compiler does not run on Linux arm64, so the tests are built on x64
+  linux-arm64-build:
+    name: Linux arm64 (build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/JetBrains/Kotlin
+            ~/.konan
+          key: kotlin-linux-arm64-${{ hashFiles('kotlin', 'module.yaml', 'gradle/libs.versions.toml') }}
+          restore-keys: kotlin-linux-arm64-
+      - run: ./kotlin task :infinite-numbers:linkLinuxArm64TestDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-arm64-tests
+          path: build/tasks/_infinite-numbers_linkLinuxArm64TestDebug/infinite-numbers_test.kexe
+          if-no-files-found: error
+          retention-days: 1
+
+  linux-arm64-test:
+    name: Linux arm64
+    needs: linux-arm64-build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: linux-arm64-tests
+      - run: |
+          chmod +x infinite-numbers_test.kexe
+          ./infinite-numbers_test.kexe
