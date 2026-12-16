@@ -31,7 +31,7 @@ public open class SimpleEvaluationCache : EvaluationCache {
         val currentMap = map.load()
         currentMap[number]?.let { return it }
         val iterator = CachedIterator(number.observe())
-        val newMap = currentMap.put(number, iterator)
+        val newMap = currentMap.putting(number, iterator)
         return if (map.compareAndSet(currentMap, newMap)) iterator else observeImpl(number)
     }
 
