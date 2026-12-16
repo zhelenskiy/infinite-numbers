@@ -41,15 +41,6 @@ public data class IntegerNumber internal constructor(val storage: IntStorage) : 
      * @param other The [IntegerNumber] to be multiplied with this [IntegerNumber].
      * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
      */
-    context(cache: EvaluationCache)
-    public operator fun times(other: IntegerNumber): IntegerNumber = times1(other)
-
-    /**
-     * Multiplies this [IntegerNumber] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
-     *
-     * @param other The [IntegerNumber] to be multiplied with this [IntegerNumber].
-     * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
-     */
     public operator fun times(other: IntegerNumber): IntegerNumber = IntegerNumber(storage * other.storage)
 
     /**
@@ -57,6 +48,7 @@ public data class IntegerNumber internal constructor(val storage: IntStorage) : 
      *
      * @return A new [IntegerNumber] representing the decremented value of this [IntegerNumber].
      */
+    @Deprecated("Use the overload without a context", level = DeprecationLevel.HIDDEN)
     context(cache: EvaluationCache)
     public override operator fun dec(): IntegerNumber = dec1()
 
@@ -72,6 +64,7 @@ public data class IntegerNumber internal constructor(val storage: IntStorage) : 
      *
      * @return A new [IntegerNumber] representing the incremented value of this [IntegerNumber].
      */
+    @Deprecated("Use the overload without a context", level = DeprecationLevel.HIDDEN)
     context(cache: EvaluationCache)
     public override operator fun inc(): IntegerNumber = inc1()
 
@@ -88,25 +81,7 @@ public data class IntegerNumber internal constructor(val storage: IntStorage) : 
      * @param other The [IntegerNumber] to be subtracted from this [IntegerNumber].
      * @return A new [IntegerNumber] representing the result of the subtraction.
      */
-    context(cache: EvaluationCache)
-    public operator fun minus(other: IntegerNumber): IntegerNumber = minus1(other)
-
-    /**
-     * Subtracts another [IntegerNumber] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
-     *
-     * @param other The [IntegerNumber] to be subtracted from this [IntegerNumber].
-     * @return A new [IntegerNumber] representing the result of the subtraction.
-     */
     public operator fun minus(other: IntegerNumber): IntegerNumber = IntegerNumber(storage - other.storage)
-
-    /**
-     * Adds another [IntegerNumber] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
-     *
-     * @param other The [IntegerNumber] to be added to this [IntegerNumber].
-     * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
-     */
-    context(cache: EvaluationCache)
-    public operator fun plus(other: IntegerNumber): IntegerNumber = plus1(other)
 
     /**
      * Adds another [IntegerNumber] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -121,6 +96,7 @@ public data class IntegerNumber internal constructor(val storage: IntStorage) : 
      *
      * @return A new [IntegerNumber] representing the negated value of this [IntegerNumber].
      */
+    @Deprecated("Use the overload without a context", level = DeprecationLevel.HIDDEN)
     context(cache: EvaluationCache)
     public override operator fun unaryMinus(): IntegerNumber = unaryMinus1()
 
@@ -136,6 +112,7 @@ public data class IntegerNumber internal constructor(val storage: IntStorage) : 
      *
      * @return this [IntegerNumber].
      */
+    @Deprecated("Use the overload without a context", level = DeprecationLevel.HIDDEN)
     context(cache: EvaluationCache)
     public override operator fun unaryPlus(): IntegerNumber = unaryPlus1()
 
@@ -219,6 +196,3 @@ private fun IntegerNumber.dec1(): IntegerNumber = dec()
 private fun IntegerNumber.inc1(): IntegerNumber = inc()
 private fun IntegerNumber.unaryPlus1(): IntegerNumber = unaryPlus()
 private fun IntegerNumber.unaryMinus1(): IntegerNumber = unaryMinus()
-private fun IntegerNumber.plus1(other: IntegerNumber): IntegerNumber = plus(other)
-private fun IntegerNumber.minus1(other: IntegerNumber): IntegerNumber = minus(other)
-private fun IntegerNumber.times1(other: IntegerNumber): IntegerNumber = times(other)

@@ -189,25 +189,7 @@ public operator fun IntegerNumber.Companion.invoke(value: UByte): IntegerNumber 
  * @param other The [Byte] to be added to this [IntegerNumber].
  * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun IntegerNumber.plus(other: Byte): IntegerNumber = this + IntegerNumber(other)
-
-/**
- * Adds another [Byte] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [Byte] to be added to this [IntegerNumber].
- * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
- */
-public operator fun IntegerNumber.plus(other: Byte): IntegerNumber = this + IntegerNumber(other)
-
-/**
- * Adds another [UByte] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [UByte] to be added to this [IntegerNumber].
- * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun IntegerNumber.plus(other: UByte): IntegerNumber = this + IntegerNumber(other)
 
 /**
  * Adds another [UByte] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -223,25 +205,7 @@ public operator fun IntegerNumber.plus(other: UByte): IntegerNumber = this + Int
  * @param other The [Short] to be added to this [IntegerNumber].
  * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun IntegerNumber.plus(other: Short): IntegerNumber = this + IntegerNumber(other)
-
-/**
- * Adds another [Short] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [Short] to be added to this [IntegerNumber].
- * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
- */
-public operator fun IntegerNumber.plus(other: Short): IntegerNumber = this + IntegerNumber(other)
-
-/**
- * Adds another [UShort] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [UShort] to be added to this [IntegerNumber].
- * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun IntegerNumber.plus(other: UShort): IntegerNumber = this + IntegerNumber(other)
 
 /**
  * Adds another [UShort] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -257,25 +221,7 @@ public operator fun IntegerNumber.plus(other: UShort): IntegerNumber = this + In
  * @param other The [Int] to be added to this [IntegerNumber].
  * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun IntegerNumber.plus(other: Int): IntegerNumber = this + IntegerNumber(other)
-
-/**
- * Adds another [Int] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [Int] to be added to this [IntegerNumber].
- * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
- */
-public operator fun IntegerNumber.plus(other: Int): IntegerNumber = this + IntegerNumber(other)
-
-/**
- * Adds another [UInt] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [UInt] to be added to this [IntegerNumber].
- * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun IntegerNumber.plus(other: UInt): IntegerNumber = this + IntegerNumber(other)
 
 /**
  * Adds another [UInt] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -291,25 +237,7 @@ public operator fun IntegerNumber.plus(other: UInt): IntegerNumber = this + Inte
  * @param other The [Long] to be added to this [IntegerNumber].
  * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun IntegerNumber.plus(other: Long): IntegerNumber = this + IntegerNumber(other)
-
-/**
- * Adds another [Long] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [Long] to be added to this [IntegerNumber].
- * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
- */
-public operator fun IntegerNumber.plus(other: Long): IntegerNumber = this + IntegerNumber(other)
-
-/**
- * Adds another [ULong] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [ULong] to be added to this [IntegerNumber].
- * @return A new [IntegerNumber] representing the sum of this [IntegerNumber] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun IntegerNumber.plus(other: ULong): IntegerNumber = this + IntegerNumber(other)
 
 /**
  * Adds another [ULong] to this [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -326,25 +254,7 @@ public operator fun IntegerNumber.plus(other: ULong): IntegerNumber = this + Int
  * @param other The [IntegerNumber] to be added to this [Byte].
  * @return A new [IntegerNumber] representing the sum of this [Byte] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun Byte.plus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) + other
-
-/**
- * Adds another [IntegerNumber] to this [Byte] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be added to this [Byte].
- * @return A new [IntegerNumber] representing the sum of this [Byte] and the [other].
- */
-public operator fun Byte.plus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) + other
-
-/**
- * Adds another [IntegerNumber] to this [UByte] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be added to this [UByte].
- * @return A new [IntegerNumber] representing the sum of this [UByte] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun UByte.plus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) + other
 
 /**
  * Adds another [IntegerNumber] to this [UByte] and returns the result as a new [IntegerNumber].
@@ -360,25 +270,7 @@ public operator fun UByte.plus(other: IntegerNumber): IntegerNumber = IntegerNum
  * @param other The [IntegerNumber] to be added to this [Short].
  * @return A new [IntegerNumber] representing the sum of this [Short] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun Short.plus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) + other
-
-/**
- * Adds another [IntegerNumber] to this [Short] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be added to this [Short].
- * @return A new [IntegerNumber] representing the sum of this [Short] and the [other].
- */
-public operator fun Short.plus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) + other
-
-/**
- * Adds another [IntegerNumber] to this [UShort] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be added to this [UShort].
- * @return A new [IntegerNumber] representing the sum of this [UShort] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun UShort.plus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) + other
 
 /**
  * Adds another [IntegerNumber] to this [UShort] and returns the result as a new [IntegerNumber].
@@ -394,25 +286,7 @@ public operator fun UShort.plus(other: IntegerNumber): IntegerNumber = IntegerNu
  * @param other The [IntegerNumber] to be added to this [Int].
  * @return A new [IntegerNumber] representing the sum of this [Int] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun Int.plus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) + other
-
-/**
- * Adds another [IntegerNumber] to this [Int] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be added to this [Int].
- * @return A new [IntegerNumber] representing the sum of this [Int] and the [other].
- */
-public operator fun Int.plus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) + other
-
-/**
- * Adds another [IntegerNumber] to this [Long] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be added to this [Long].
- * @return A new [IntegerNumber] representing the sum of this [Long] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun Long.plus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) + other
 
 /**
  * Adds another [IntegerNumber] to this [Long] and returns the result as a new [IntegerNumber].
@@ -429,25 +303,7 @@ public operator fun Long.plus(other: IntegerNumber): IntegerNumber = IntegerNumb
  * @param other The [Byte] to be subtracted from this [IntegerNumber].
  * @return A new [IntegerNumber] representing the result of the subtraction.
  */
-context(cache: EvaluationCache)
 public operator fun IntegerNumber.minus(other: Byte): IntegerNumber = this - IntegerNumber(other)
-
-/**
- * Subtracts another [Byte] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [Byte] to be subtracted from this [IntegerNumber].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-public operator fun IntegerNumber.minus(other: Byte): IntegerNumber = this - IntegerNumber(other)
-
-/**
- * Subtracts another [UByte] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [UByte] to be subtracted from this [IntegerNumber].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-context(cache: EvaluationCache)
-public operator fun IntegerNumber.minus(other: UByte): IntegerNumber = this - IntegerNumber(other)
 
 /**
  * Subtracts another [UByte] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -463,25 +319,7 @@ public operator fun IntegerNumber.minus(other: UByte): IntegerNumber = this - In
  * @param other The [Short] to be subtracted from this [IntegerNumber].
  * @return A new [IntegerNumber] representing the result of the subtraction.
  */
-context(cache: EvaluationCache)
 public operator fun IntegerNumber.minus(other: Short): IntegerNumber = this - IntegerNumber(other)
-
-/**
- * Subtracts another [Short] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [Short] to be subtracted from this [IntegerNumber].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-public operator fun IntegerNumber.minus(other: Short): IntegerNumber = this - IntegerNumber(other)
-
-/**
- * Subtracts another [UShort] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [UShort] to be subtracted from this [IntegerNumber].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-context(cache: EvaluationCache)
-public operator fun IntegerNumber.minus(other: UShort): IntegerNumber = this - IntegerNumber(other)
 
 /**
  * Subtracts another [UShort] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -497,25 +335,7 @@ public operator fun IntegerNumber.minus(other: UShort): IntegerNumber = this - I
  * @param other The [Int] to be subtracted from this [IntegerNumber].
  * @return A new [IntegerNumber] representing the result of the subtraction.
  */
-context(cache: EvaluationCache)
 public operator fun IntegerNumber.minus(other: Int): IntegerNumber = this - IntegerNumber(other)
-
-/**
- * Subtracts another [Int] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [Int] to be subtracted from this [IntegerNumber].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-public operator fun IntegerNumber.minus(other: Int): IntegerNumber = this - IntegerNumber(other)
-
-/**
- * Subtracts another [UInt] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [UInt] to be subtracted from this [IntegerNumber].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-context(cache: EvaluationCache)
-public operator fun IntegerNumber.minus(other: UInt): IntegerNumber = this - IntegerNumber(other)
 
 /**
  * Subtracts another [UInt] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -531,25 +351,7 @@ public operator fun IntegerNumber.minus(other: UInt): IntegerNumber = this - Int
  * @param other The [Long] to be subtracted from this [IntegerNumber].
  * @return A new [IntegerNumber] representing the result of the subtraction.
  */
-context(cache: EvaluationCache)
 public operator fun IntegerNumber.minus(other: Long): IntegerNumber = this - IntegerNumber(other)
-
-/**
- * Subtracts another [Long] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [Long] to be subtracted from this [IntegerNumber].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-public operator fun IntegerNumber.minus(other: Long): IntegerNumber = this - IntegerNumber(other)
-
-/**
- * Subtracts another [ULong] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [ULong] to be subtracted from this [IntegerNumber].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-context(cache: EvaluationCache)
-public operator fun IntegerNumber.minus(other: ULong): IntegerNumber = this - IntegerNumber(other)
 
 /**
  * Subtracts another [ULong] from this [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -565,25 +367,7 @@ public operator fun IntegerNumber.minus(other: ULong): IntegerNumber = this - In
  * @param other The [IntegerNumber] to be subtracted from this [Byte].
  * @return A new [IntegerNumber] representing the result of the subtraction.
  */
-context(cache: EvaluationCache)
 public operator fun Byte.minus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) - other
-
-/**
- * Subtracts another [IntegerNumber] from this [Byte] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be subtracted from this [Byte].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-public operator fun Byte.minus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) - other
-
-/**
- * Subtracts another [IntegerNumber] from this [UByte] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be subtracted from this [UByte].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-context(cache: EvaluationCache)
-public operator fun UByte.minus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) - other
 
 /**
  * Subtracts another [IntegerNumber] from this [UByte] and returns the result as a new [IntegerNumber].
@@ -599,25 +383,7 @@ public operator fun UByte.minus(other: IntegerNumber): IntegerNumber = IntegerNu
  * @param other The [IntegerNumber] to be subtracted from this [Short].
  * @return A new [IntegerNumber] representing the result of the subtraction.
  */
-context(cache: EvaluationCache)
 public operator fun Short.minus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) - other
-
-/**
- * Subtracts another [IntegerNumber] from this [Short] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be subtracted from this [Short].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-public operator fun Short.minus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) - other
-
-/**
- * Subtracts another [IntegerNumber] from this [UShort] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be subtracted from this [UShort].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-context(cache: EvaluationCache)
-public operator fun UShort.minus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) - other
 
 /**
  * Subtracts another [IntegerNumber] from this [UShort] and returns the result as a new [IntegerNumber].
@@ -633,25 +399,7 @@ public operator fun UShort.minus(other: IntegerNumber): IntegerNumber = IntegerN
  * @param other The [IntegerNumber] to be subtracted from this [Int].
  * @return A new [IntegerNumber] representing the result of the subtraction.
  */
-context(cache: EvaluationCache)
 public operator fun Int.minus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) - other
-
-/**
- * Subtracts another [IntegerNumber] from this [Int] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be subtracted from this [Int].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-public operator fun Int.minus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) - other
-
-/**
- * Subtracts another [IntegerNumber] from this [UInt] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be subtracted from this [UInt].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-context(cache: EvaluationCache)
-public operator fun UInt.minus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) - other
 
 /**
  * Subtracts another [IntegerNumber] from this [UInt] and returns the result as a new [IntegerNumber].
@@ -667,25 +415,7 @@ public operator fun UInt.minus(other: IntegerNumber): IntegerNumber = IntegerNum
  * @param other The [IntegerNumber] to be subtracted from this [Long].
  * @return A new [IntegerNumber] representing the result of the subtraction.
  */
-context(cache: EvaluationCache)
 public operator fun Long.minus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) - other
-
-/**
- * Subtracts another [IntegerNumber] from this [Long] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be subtracted from this [Long].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-public operator fun Long.minus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) - other
-
-/**
- * Subtracts another [IntegerNumber] from this [ULong] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be subtracted from this [ULong].
- * @return A new [IntegerNumber] representing the result of the subtraction.
- */
-context(cache: EvaluationCache)
-public operator fun ULong.minus(other: IntegerNumber): IntegerNumber = IntegerNumber(this) - other
 
 /**
  * Subtracts another [IntegerNumber] from this [ULong] and returns the result as a new [IntegerNumber].
@@ -702,25 +432,7 @@ public operator fun ULong.minus(other: IntegerNumber): IntegerNumber = IntegerNu
  * @param other The [Byte] to be multiplied with this [IntegerNumber].
  * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun IntegerNumber.times(other: Byte): IntegerNumber = this * IntegerNumber(other)
-
-/**
- * Multiplies this [IntegerNumber] by another [Byte] and returns the result as a new [IntegerNumber].
- *
- * @param other The [Byte] to be multiplied with this [IntegerNumber].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-public operator fun IntegerNumber.times(other: Byte): IntegerNumber = this * IntegerNumber(other)
-
-/**
- * Multiplies this [IntegerNumber] by another [UByte] and returns the result as a new [IntegerNumber].
- *
- * @param other The [UByte] to be multiplied with this [IntegerNumber].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun IntegerNumber.times(other: UByte): IntegerNumber = this * IntegerNumber(other)
 
 /**
  * Multiplies this [IntegerNumber] by another [UByte] and returns the result as a new [IntegerNumber].
@@ -736,25 +448,7 @@ public operator fun IntegerNumber.times(other: UByte): IntegerNumber = this * In
  * @param other The [Short] to be multiplied with this [IntegerNumber].
  * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun IntegerNumber.times(other: Short): IntegerNumber = this * IntegerNumber(other)
-
-/**
- * Multiplies this [IntegerNumber] by another [Short] and returns the result as a new [IntegerNumber].
- *
- * @param other The [Short] to be multiplied with this [IntegerNumber].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-public operator fun IntegerNumber.times(other: Short): IntegerNumber = this * IntegerNumber(other)
-
-/**
- * Multiplies this [IntegerNumber] by another [UShort] and returns the result as a new [IntegerNumber].
- *
- * @param other The [UShort] to be multiplied with this [IntegerNumber].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun IntegerNumber.times(other: UShort): IntegerNumber = this * IntegerNumber(other)
 
 /**
  * Multiplies this [IntegerNumber] by another [UShort] and returns the result as a new [IntegerNumber].
@@ -770,25 +464,7 @@ public operator fun IntegerNumber.times(other: UShort): IntegerNumber = this * I
  * @param other The [Int] to be multiplied with this [IntegerNumber].
  * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun IntegerNumber.times(other: Int): IntegerNumber = this * IntegerNumber(other)
-
-/**
- * Multiplies this [IntegerNumber] by another [Int] and returns the result as a new [IntegerNumber].
- *
- * @param other The [Int] to be multiplied with this [IntegerNumber].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-public operator fun IntegerNumber.times(other: Int): IntegerNumber = this * IntegerNumber(other)
-
-/**
- * Multiplies this [IntegerNumber] by another [UInt] and returns the result as a new [IntegerNumber].
- *
- * @param other The [UInt] to be multiplied with this [IntegerNumber].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun IntegerNumber.times(other: UInt): IntegerNumber = this * IntegerNumber(other)
 
 /**
  * Multiplies this [IntegerNumber] by another [UInt] and returns the result as a new [IntegerNumber].
@@ -804,25 +480,7 @@ public operator fun IntegerNumber.times(other: UInt): IntegerNumber = this * Int
  * @param other The [Long] to be multiplied with this [IntegerNumber].
  * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun IntegerNumber.times(other: Long): IntegerNumber = this * IntegerNumber(other)
-
-/**
- * Multiplies this [IntegerNumber] by another [Long] and returns the result as a new [IntegerNumber].
- *
- * @param other The [Long] to be multiplied with this [IntegerNumber].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-public operator fun IntegerNumber.times(other: Long): IntegerNumber = this * IntegerNumber(other)
-
-/**
- * Multiplies this [IntegerNumber] by another [ULong] and returns the result as a new [IntegerNumber].
- *
- * @param other The [ULong] to be multiplied with this [IntegerNumber].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun IntegerNumber.times(other: ULong): IntegerNumber = this * IntegerNumber(other)
 
 /**
  * Multiplies this [IntegerNumber] by another [ULong] and returns the result as a new [IntegerNumber].
@@ -838,25 +496,7 @@ public operator fun IntegerNumber.times(other: ULong): IntegerNumber = this * In
  * @param other The [IntegerNumber] to be multiplied with this [Byte].
  * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun Byte.times(other: IntegerNumber): IntegerNumber = IntegerNumber(this) * other
-
-/**
- * Multiplies this [Byte] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be multiplied with this [Byte].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-public operator fun Byte.times(other: IntegerNumber): IntegerNumber = IntegerNumber(this) * other
-
-/**
- * Multiplies this [UByte] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be multiplied with this [UByte].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun UByte.times(other: IntegerNumber): IntegerNumber = IntegerNumber(this) * other
 
 /**
  * Multiplies this [UByte] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -872,25 +512,7 @@ public operator fun UByte.times(other: IntegerNumber): IntegerNumber = IntegerNu
  * @param other The [IntegerNumber] to be multiplied with this [Short].
  * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun Short.times(other: IntegerNumber): IntegerNumber = IntegerNumber(this) * other
-
-/**
- * Multiplies this [Short] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be multiplied with this [Short].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-public operator fun Short.times(other: IntegerNumber): IntegerNumber = IntegerNumber(this) * other
-
-/**
- * Multiplies this [UShort] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be multiplied with this [UShort].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun UShort.times(other: IntegerNumber): IntegerNumber = IntegerNumber(this) * other
 
 /**
  * Multiplies this [UShort] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -906,25 +528,7 @@ public operator fun UShort.times(other: IntegerNumber): IntegerNumber = IntegerN
  * @param other The [IntegerNumber] to be multiplied with this [Int].
  * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun Int.times(other: IntegerNumber): IntegerNumber = IntegerNumber(this) * other
-
-/**
- * Multiplies this [Int] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be multiplied with this [Int].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-public operator fun Int.times(other: IntegerNumber): IntegerNumber = IntegerNumber(this) * other
-
-/**
- * Multiplies this [UInt] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be multiplied with this [UInt].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun UInt.times(other: IntegerNumber): IntegerNumber = IntegerNumber(this) * other
 
 /**
  * Multiplies this [UInt] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -940,25 +544,7 @@ public operator fun UInt.times(other: IntegerNumber): IntegerNumber = IntegerNum
  * @param other The [IntegerNumber] to be multiplied with this [Long].
  * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
  */
-context(cache: EvaluationCache)
 public operator fun Long.times(other: IntegerNumber): IntegerNumber = IntegerNumber(this) * other
-
-/**
- * Multiplies this [Long] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be multiplied with this [Long].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-public operator fun Long.times(other: IntegerNumber): IntegerNumber = IntegerNumber(this) * other
-
-/**
- * Multiplies this [ULong] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
- *
- * @param other The [IntegerNumber] to be multiplied with this [ULong].
- * @return A new [IntegerNumber] representing the product of this [IntegerNumber] and the [other].
- */
-context(cache: EvaluationCache)
-public operator fun ULong.times(other: IntegerNumber): IntegerNumber = IntegerNumber(this) * other
 
 /**
  * Multiplies this [ULong] by another [IntegerNumber] and returns the result as a new [IntegerNumber].
@@ -1500,14 +1086,6 @@ public val IntegerNumber.sign: Int
  *
  * @return A new [IntegerNumber] representing the square of this number.
  */
-context(cache: EvaluationCache)
-public fun IntegerNumber.square(): IntegerNumber = this * this
-
-/**
- * Computes the square of this [IntegerNumber].
- *
- * @return A new [IntegerNumber] representing the square of this number.
- */
 public fun IntegerNumber.square(): IntegerNumber = this * this
 
 /**
@@ -1515,12 +1093,4 @@ public fun IntegerNumber.square(): IntegerNumber = this * this
  *
  * @return A new [IntegerNumber] representing the absolute value of this number.
  */
-public fun IntegerNumber.absolute(): IntegerNumber = IntegerNumber(storage.abs())
-
-/**
- * Returns the absolute value of this [IntegerNumber].
- *
- * @return A new [IntegerNumber] representing the absolute value of this number.
- */
-context(cache: EvaluationCache)
 public fun IntegerNumber.absolute(): IntegerNumber = IntegerNumber(storage.abs())

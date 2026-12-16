@@ -26,7 +26,7 @@ import kotlin.jvm.JvmName
  * by iteratively narrowing bounds
  */
 @OptIn(CacheInternals::class)
-fun limitMonotonic(
+public fun limitMonotonic(
     operand1: RealNumber, operand2: RealNumber, operation: (RationalNumber, RationalNumber) -> RealNumber,
 ): RealNumber = RealNumber {
     val cache = contextOf<EvaluationCache>()
@@ -60,7 +60,7 @@ fun limitMonotonic(
  * by iteratively narrowing bounds
  */
 @OptIn(CacheInternals::class)
-fun limit(operand: RealNumber, operation: (RationalNumber) -> RealNumber): RealNumber = RealNumber {
+public fun limit(operand: RealNumber, operation: (RationalNumber) -> RealNumber): RealNumber = RealNumber {
     val cache = contextOf<EvaluationCache>()
     iterator {
         var delta: RationalNumber = one
@@ -86,7 +86,7 @@ fun limit(operand: RealNumber, operation: (RationalNumber) -> RealNumber): RealN
  * @return A [RealNumber] representing the computed limit of the sequence.
  */
 @OptIn(CacheInternals::class)
-fun Sequence<RealNumber>.limit(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber): RealNumber =
+public fun Sequence<RealNumber>.limit(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber): RealNumber =
     RealNumber {
         iterator {
             val cache = contextOf<EvaluationCache>()
@@ -110,7 +110,7 @@ fun Sequence<RealNumber>.limit(getEpsilon: Sequence<RealNumber>.(IntegerNumber) 
  * @return the sum limit of the given sequence
  */
 @JvmName("rationalNumberSum")
-fun Sequence<RationalNumber>.sum(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber) =
+public fun Sequence<RationalNumber>.sum(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber): RealNumber =
     runningReduce(RationalNumber::plus).limit(getEpsilon)
 
 /**
@@ -120,35 +120,8 @@ fun Sequence<RationalNumber>.sum(getEpsilon: Sequence<RealNumber>.(IntegerNumber
  * @return the product limit of the given sequence
  */
 @JvmName("rationalNumberProduct")
-fun Sequence<RationalNumber>.product(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber) =
+public fun Sequence<RationalNumber>.product(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber): RealNumber =
     runningReduce(RationalNumber::times).limit(getEpsilon)
-
-private fun Sequence<RationalNumber>.sum1(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber) =
-    sum(getEpsilon)
-
-private fun Sequence<RationalNumber>.product1(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber) =
-    product(getEpsilon)
-
-/**
- * Computes the sum of the possibly infinite given rational number sequence.
- *
- * @param getEpsilon function that takes sequence index (starting with 0) and returns the residual epsilon value after computing the value
- * @return the sum limit of the given sequence
- */
-@JvmName("rationalNumberSum")
-context(cache: EvaluationCache)
-fun Sequence<RationalNumber>.sum(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber) = sum1(getEpsilon)
-
-/**
- * Computes the product of the possibly infinite given rational number sequence.
- *
- * @param getEpsilon function that takes sequence index (starting with 0) and returns the residual epsilon value after computing the value
- * @return the product limit of the given sequence
- */
-context(cache: EvaluationCache)
-@JvmName("rationalNumberProduct")
-fun Sequence<RationalNumber>.product(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber) =
-    product1(getEpsilon)
 
 /**
  * Computes the sum of the possibly infinite given real number sequence.
@@ -158,7 +131,7 @@ fun Sequence<RationalNumber>.product(getEpsilon: Sequence<RealNumber>.(IntegerNu
  */
 @JvmName("realNumberSum")
 context(cache: EvaluationCache)
-fun Sequence<RealNumber>.sum(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber) =
+public fun Sequence<RealNumber>.sum(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber): RealNumber =
     runningReduce { number, other -> number.plus(other) }.limit(getEpsilon)
 
 /**
@@ -169,5 +142,5 @@ fun Sequence<RealNumber>.sum(getEpsilon: Sequence<RealNumber>.(IntegerNumber) ->
  */
 @JvmName("realNumberProduct")
 context(cache: EvaluationCache)
-fun Sequence<RealNumber>.product(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber) =
+public fun Sequence<RealNumber>.product(getEpsilon: Sequence<RealNumber>.(IntegerNumber) -> RationalNumber): RealNumber =
     runningReduce { number, other -> number.times(other) }.limit(getEpsilon)

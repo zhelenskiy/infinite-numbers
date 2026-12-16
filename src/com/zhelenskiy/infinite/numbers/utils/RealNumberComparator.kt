@@ -22,7 +22,7 @@ import com.zhelenskiy.infinite.numbers.rational.RationalNumber
  * @throws IllegalArgumentException if delta is not positive.
  */
 context(cache: EvaluationCache)
-fun realNumberApproximateComparator(delta: RationalNumber): Comparator<RealNumber> {
+public fun realNumberApproximateComparator(delta: RationalNumber): Comparator<RealNumber> {
     require(delta > zero) { "Delta must be positive" }
     return Comparator { a, b ->
         val (lowerBound, upperBound) = cache.observe(a - b, delta)
@@ -48,7 +48,7 @@ fun realNumberApproximateComparator(delta: RationalNumber): Comparator<RealNumbe
  */
 @PotentiallyInfiniteRealNumberApi
 context(cache: EvaluationCache)
-fun nonEqualRealNumberComparator(): Comparator<RealNumber> = Comparator { a, b ->
+public fun nonEqualRealNumberComparator(): Comparator<RealNumber> = Comparator { a, b ->
     when {
         a is RationalNumber && b is RationalNumber -> a.compareTo(b)
         else -> generateSequence<RationalNumber>(one) { it / two }

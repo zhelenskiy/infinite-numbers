@@ -23,24 +23,24 @@ import kotlin.jvm.JvmName
 /**
  * Represents a boundary value in an interval, semi-interval, or segment.
  */
-sealed interface Border {
+public sealed interface Border {
     /**
      * Marker interface for borders that can be used as a left (lower) boundary.
      */
-    sealed interface CanBeLeftBorder : Border
+    public sealed interface CanBeLeftBorder : Border
 
     /**
      * Marker interface for borders that can be used as a right (upper) boundary.
      */
-    sealed interface CanBeRightBorder : Border
+    public sealed interface CanBeRightBorder : Border
     /**
      * A finite boundary with a specific rational value.
      */
-    sealed interface Finite : Border, CanBeLeftBorder, CanBeRightBorder {
+    public sealed interface Finite : Border, CanBeLeftBorder, CanBeRightBorder {
         /**
          * The rational value of this finite boundary.
          */
-        val value: RationalNumber
+        public val value: RationalNumber
 
         abstract override fun toString(): String
 
@@ -51,20 +51,20 @@ sealed interface Border {
          * @param radix The radix (base) for the representation, default is 10.
          * @return A string representation of this boundary.
          */
-        fun toString(fractionFormat: FractionFormat, radix: Int = 10): String = value.toString(fractionFormat, radix)
+        public fun toString(fractionFormat: FractionFormat, radix: Int = 10): String = value.toString(fractionFormat, radix)
     }
 
     /**
      * An infinite boundary (positive or negative infinity).
      */
-    sealed interface Infinite : Border
+    public sealed interface Infinite : Border
 
     /**
      * An inclusive boundary.
      *
      * @property value The rational value at this boundary.
      */
-    data class Inclusive(override val value: RationalNumber) : Border, Finite, Comparable<Inclusive> {
+    public data class Inclusive(override val value: RationalNumber) : Border, Finite, Comparable<Inclusive> {
         override fun toString(): String = value.toString()
         override fun compareTo(other: Inclusive): Int = value.compareTo(other.value)
     }
@@ -72,23 +72,23 @@ sealed interface Border {
     /**
      * An exclusive border that can be used as a left (lower) boundary.
      */
-    sealed interface ExclusiveLeftBorder : Border, CanBeLeftBorder, Exclusive
+    public sealed interface ExclusiveLeftBorder : Border, CanBeLeftBorder, Exclusive
 
     /**
      * An exclusive border that can be used as a right (upper) boundary.
      */
-    sealed interface ExclusiveRightBorder : Border, CanBeRightBorder, Exclusive
+    public sealed interface ExclusiveRightBorder : Border, CanBeRightBorder, Exclusive
 
     /**
      * An exclusive boundary.
      */
-    sealed interface Exclusive : Border, Comparable<Exclusive> {
+    public sealed interface Exclusive : Border, Comparable<Exclusive> {
         /**
          * A regular exclusive boundary with a finite value.
          *
          * @property value The rational value at this boundary.
          */
-        data class Regular(override val value: RationalNumber) : Finite, ExclusiveLeftBorder, ExclusiveRightBorder {
+        public data class Regular(override val value: RationalNumber) : Finite, ExclusiveLeftBorder, ExclusiveRightBorder {
             override fun toString(): String = value.toString()
             override fun compareTo(other: Exclusive): Int = when (other) {
                 is Regular -> value.compareTo(other.value)
@@ -101,7 +101,7 @@ sealed interface Border {
     /**
      * Represents negative infinity as an exclusive left boundary.
      */
-    data object MinusInfinity : ExclusiveLeftBorder, Infinite {
+    public data object MinusInfinity : ExclusiveLeftBorder, Infinite {
         override fun toString(): String = "-${Infinity}"
         override fun compareTo(other: Exclusive): Int = when (other) {
             MinusInfinity -> 0
@@ -112,7 +112,7 @@ sealed interface Border {
     /**
      * Represents positive infinity as an exclusive right boundary.
      */
-    data object PlusInfinity : ExclusiveRightBorder, Infinite {
+    public data object PlusInfinity : ExclusiveRightBorder, Infinite {
         override fun toString(): String = "+${Infinity}"
         override fun compareTo(other: Exclusive): Int = when (other) {
             PlusInfinity -> 0
@@ -123,7 +123,7 @@ sealed interface Border {
     /**
      * Companion object for infinity operations.
      */
-    data object Infinity {
+    public data object Infinity {
         override fun toString(): String = "∞"
 
         /**
@@ -131,14 +131,14 @@ sealed interface Border {
          *
          * @return [MinusInfinity].
          */
-        operator fun unaryMinus() = MinusInfinity
+        public operator fun unaryMinus(): MinusInfinity = MinusInfinity
 
         /**
          * Returns positive infinity.
          *
          * @return [PlusInfinity].
          */
-        operator fun unaryPlus() = PlusInfinity
+        public operator fun unaryPlus(): PlusInfinity = PlusInfinity
     }
 }
 
@@ -150,7 +150,7 @@ sealed interface Border {
  * @param other The upper bound.
  * @return A [Bounds] instance representing the range from this to [other].
  */
-operator fun <L: CanBeLeftBorder, R: CanBeRightBorder> L.rangeTo(other: R): Bounds<L, R> =
+public operator fun <L: CanBeLeftBorder, R: CanBeRightBorder> L.rangeTo(other: R): Bounds<L, R> =
     Bounds(this, other)
 
 /**
@@ -161,7 +161,7 @@ operator fun <L: CanBeLeftBorder, R: CanBeRightBorder> L.rangeTo(other: R): Boun
  * @property lowerBound The lower boundary of this region.
  * @property upperBound The upper boundary of this region.
  */
-data class Bounds<out L: CanBeLeftBorder, out R: CanBeRightBorder>(val lowerBound: L, val upperBound: R) {
+public data class Bounds<out L: CanBeLeftBorder, out R: CanBeRightBorder>(val lowerBound: L, val upperBound: R) {
     init {
         when (lowerBound) {
             is Inclusive -> when (upperBound) {
@@ -186,7 +186,7 @@ data class Bounds<out L: CanBeLeftBorder, out R: CanBeRightBorder>(val lowerBoun
      * @param radix The radix (base) for the representation, default is 10. It must be from 2 to 36.
      * @return A string representation of these bounds.
      */
-    fun toString(fractionFormat: FractionFormat, radix: Int = 10): String =
+    public fun toString(fractionFormat: FractionFormat, radix: Int = 10): String =
         toString { it.toString(fractionFormat, radix) }
 
     private fun toString(rationalToString: (Finite) -> String): String = buildString {
@@ -215,27 +215,27 @@ data class Bounds<out L: CanBeLeftBorder, out R: CanBeRightBorder>(val lowerBoun
  * Returns the difference between upper and lower bounds if both are finite, null otherwise.
  */
 @get:JvmName("diffOrNull")
-val Bounds<*, *>.diff get() = if (lowerBound is Finite && upperBound is Finite) upperBound.value - lowerBound.value else null
+public val Bounds<*, *>.diff: RationalNumber? get() = if (lowerBound is Finite && upperBound is Finite) upperBound.value - lowerBound.value else null
 
 /**
  * Returns the difference between upper and lower bounds (both are guaranteed to be finite).
  */
-val Bounds<Finite, Finite>.diff get() = (this as Bounds<*, *>).diff!!
+public val Bounds<Finite, Finite>.diff: RationalNumber get() = (this as Bounds<*, *>).diff!!
 
 /**
  * An interval with exclusive bounds.
  */
-typealias Interval = Bounds<ExclusiveLeftBorder, ExclusiveRightBorder>
+public typealias Interval = Bounds<ExclusiveLeftBorder, ExclusiveRightBorder>
 
 /**
  * A segment with inclusive bounds.
  */
-typealias Segment = Bounds<Inclusive, Inclusive>
+public typealias Segment = Bounds<Inclusive, Inclusive>
 
 /**
  * Bounds with any valid combination of left and right borders.
  */
-typealias AnyBounds = Bounds<CanBeLeftBorder, CanBeRightBorder>
+public typealias AnyBounds = Bounds<CanBeLeftBorder, CanBeRightBorder>
 
 /**
  * Represents a real number as a sequence of increasingly precise rational approximating bounds.
@@ -253,7 +253,7 @@ public fun interface RealNumber {
      */
     @CacheInternals
     context(cache: EvaluationCache)
-    fun observe(): Iterator<Segment>
+    public fun observe(): Iterator<Segment>
 
     /**
      * Adds another [RealNumber] to this [RealNumber] and returns the result as a new [RealNumber].
@@ -262,7 +262,7 @@ public fun interface RealNumber {
      * @return A new [RealNumber] representing the sum of this [RealNumber] and the [other].
      */
     context(cache: EvaluationCache)
-    operator fun plus(other: RealNumber): RealNumber = when (other) {
+    public operator fun plus(other: RealNumber): RealNumber = when (other) {
         zero -> this
         else -> limitMonotonic(this, other, RationalNumber::plus)
     }
@@ -274,7 +274,7 @@ public fun interface RealNumber {
      * @return A new [RealNumber] representing the result of the subtraction.
      */
     context(cache: EvaluationCache)
-    operator fun minus(other: RealNumber): RealNumber = when (other) {
+    public operator fun minus(other: RealNumber): RealNumber = when (other) {
         zero -> this
         else -> limitMonotonic(this, other, RationalNumber::minus)
     }
@@ -286,7 +286,7 @@ public fun interface RealNumber {
      * @return A new [RealNumber] representing the product of this [RealNumber] and the [other].
      */
     context(cache: EvaluationCache)
-    operator fun times(other: RealNumber): RealNumber = when (other) {
+    public operator fun times(other: RealNumber): RealNumber = when (other) {
         zero -> zero
         one -> this
         -one -> -this
@@ -301,7 +301,7 @@ public fun interface RealNumber {
      * @throws ArithmeticException if the divisor is zero.
      */
     context(cache: EvaluationCache)
-    operator fun div(other: RealNumber): RealNumber = when (other) {
+    public operator fun div(other: RealNumber): RealNumber = when (other) {
         zero -> throw ArithmeticException("Division by zero")
         one -> this
         -one -> -this
@@ -314,7 +314,7 @@ public fun interface RealNumber {
      * @return A new [RealNumber] representing the incremented value of this [RealNumber].
      */
     context(cache: EvaluationCache)
-    operator fun inc(): RealNumber = this + one
+    public operator fun inc(): RealNumber = this + one
 
     /**
      * Decrements the value of this [RealNumber] by 1 and returns the result.
@@ -322,7 +322,7 @@ public fun interface RealNumber {
      * @return A new [RealNumber] representing the decremented value of this [RealNumber].
      */
     context(cache: EvaluationCache)
-    operator fun dec(): RealNumber = this + one
+    public operator fun dec(): RealNumber = this - one
 
     /**
      * Returns the negation of this [RealNumber].
@@ -330,7 +330,7 @@ public fun interface RealNumber {
      * @return A new [RealNumber] representing the negated value of this [RealNumber].
      */
     context(cache: EvaluationCache)
-    operator fun unaryMinus(): RealNumber = zero - this
+    public operator fun unaryMinus(): RealNumber = zero - this
 
     /**
      * Returns this [RealNumber].
@@ -338,7 +338,7 @@ public fun interface RealNumber {
      * @return This [RealNumber].
      */
     context(cache: EvaluationCache)
-    operator fun unaryPlus(): RealNumber = this
+    public operator fun unaryPlus(): RealNumber = this
 
     /**
      * Raises this [RealNumber] to the power of [n] and returns the result as a new [RealNumber].
@@ -347,7 +347,7 @@ public fun interface RealNumber {
      * @return A new [RealNumber] representing this [RealNumber] raised to the power of [n].
      */
     context(cache: EvaluationCache)
-    fun pow(n: IntegerNumber): RealNumber = when {
+    public fun pow(n: IntegerNumber): RealNumber = when {
         n == zero -> one
         n == one -> this
         n < zero -> one / this.pow(-n)
@@ -363,4 +363,4 @@ public fun interface RealNumber {
  * These operations require careful use as they may not terminate or converge.
  */
 @RequiresOptIn
-annotation class PotentiallyInfiniteRealNumberApi
+public annotation class PotentiallyInfiniteRealNumberApi

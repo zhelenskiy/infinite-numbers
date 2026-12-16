@@ -20,7 +20,7 @@ import kotlin.concurrent.atomics.ExperimentalAtomicApi
  * avoiding redundant computation.
  */
 @OptIn(ExperimentalAtomicApi::class)
-open class SimpleEvaluationCache : EvaluationCache {
+public open class SimpleEvaluationCache : EvaluationCache {
     // todo use concurrent map instead of atomic reference to persistent map
     private val map = AtomicReference<PersistentMap<RealNumber, CachedIterator<Segment>>>(persistentMapOf())
 

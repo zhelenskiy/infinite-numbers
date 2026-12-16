@@ -73,6 +73,7 @@ public interface RationalNumber: RealNumber, Comparable<RationalNumber> {
      *
      * @return A new [RationalNumber] representing the incremented value of this [RationalNumber].
      */
+    @Deprecated("Use the overload without a context", level = DeprecationLevel.HIDDEN)
     context(cache: EvaluationCache)
     public override operator fun inc(): RationalNumber = inc1()
 
@@ -88,6 +89,7 @@ public interface RationalNumber: RealNumber, Comparable<RationalNumber> {
      *
      * @return A new [RationalNumber] representing the negated value of this [RationalNumber].
      */
+    @Deprecated("Use the overload without a context", level = DeprecationLevel.HIDDEN)
     context(cache: EvaluationCache)
     public override operator fun unaryMinus(): RationalNumber = unaryMinus1()
 
@@ -103,6 +105,7 @@ public interface RationalNumber: RealNumber, Comparable<RationalNumber> {
      *
      * @return This [RationalNumber].
      */
+    @Deprecated("Use the overload without a context", level = DeprecationLevel.HIDDEN)
     context(cache: EvaluationCache)
     public override operator fun unaryPlus(): RationalNumber = unaryPlus1()
 
@@ -120,15 +123,6 @@ public interface RationalNumber: RealNumber, Comparable<RationalNumber> {
      * @param other The [RationalNumber] to be multiplied with this [RationalNumber].
      * @return A new [RationalNumber] representing the product of this [RationalNumber] and the [other].
      */
-    context(cache: EvaluationCache)
-    public operator fun times(other: RationalNumber): RationalNumber = times1(other)
-
-    /**
-     * Multiplies this [RationalNumber] by another [RationalNumber] and returns the result as a new [RationalNumber].
-     *
-     * @param other The [RationalNumber] to be multiplied with this [RationalNumber].
-     * @return A new [RationalNumber] representing the product of this [RationalNumber] and the [other].
-     */
     public operator fun times(other: RationalNumber): RationalNumber =
         RationalNumber(this.numerator * other.numerator, this.denominator * other.denominator)
 
@@ -137,6 +131,7 @@ public interface RationalNumber: RealNumber, Comparable<RationalNumber> {
      *
      * @return A new [RationalNumber] representing the decremented value of this [RationalNumber].
      */
+    @Deprecated("Use the overload without a context", level = DeprecationLevel.HIDDEN)
     context(cache: EvaluationCache)
     public override operator fun dec(): RationalNumber = dec1()
 
@@ -153,15 +148,6 @@ public interface RationalNumber: RealNumber, Comparable<RationalNumber> {
      * @param other The [RationalNumber] to be subtracted from this [RationalNumber].
      * @return A new [RationalNumber] representing the result of the subtraction.
      */
-    context(cache: EvaluationCache)
-    public operator fun minus(other: RationalNumber): RationalNumber = minus1(other)
-
-    /**
-     * Subtracts another [RationalNumber] from this [RationalNumber] and returns the result as a new [RationalNumber].
-     *
-     * @param other The [RationalNumber] to be subtracted from this [RationalNumber].
-     * @return A new [RationalNumber] representing the result of the subtraction.
-     */
     public operator fun minus(other: RationalNumber): RationalNumber =
         underCommonDivisor(this, other) { a, b -> a - b }
 
@@ -171,27 +157,8 @@ public interface RationalNumber: RealNumber, Comparable<RationalNumber> {
      * @param other The [RationalNumber] to be added to this [RationalNumber].
      * @return A new [RationalNumber] representing the sum of this [RationalNumber] and the [other].
      */
-    context(cache: EvaluationCache)
-    public operator fun plus(other: RationalNumber): RationalNumber = plus1(other)
-
-    /**
-     * Adds another [RationalNumber] to this [RationalNumber] and returns the result as a new [RationalNumber].
-     *
-     * @param other The [RationalNumber] to be added to this [RationalNumber].
-     * @return A new [RationalNumber] representing the sum of this [RationalNumber] and the [other].
-     */
     public operator fun plus(other: RationalNumber): RationalNumber =
         underCommonDivisor(this, other) { a, b -> a + b }
-
-    /**
-     * Divides this [RationalNumber] by another [RationalNumber] and returns the result as a new [RationalNumber].
-     *
-     * @param other The [RationalNumber] to divide by.
-     * @return A new [RationalNumber] representing the result of the division.
-     * @throws IllegalArgumentException if the divisor is zero.
-     */
-    context(cache: EvaluationCache)
-    public operator fun div(other: RationalNumber): RationalNumber = div1(other)
 
     /**
      * Divides this [RationalNumber] by another [RationalNumber] and returns the result as a new [RationalNumber].
@@ -266,6 +233,7 @@ public interface RationalNumber: RealNumber, Comparable<RationalNumber> {
      * @param n The exponent.
      * @return A new [RationalNumber] representing this [RationalNumber] raised to the power of [n].
      */
+    @Deprecated("Use the overload without a context", level = DeprecationLevel.HIDDEN)
     context(cache: EvaluationCache)
     public override fun pow(n: IntegerNumber): RationalNumber = pow1(n)
 
@@ -299,7 +267,7 @@ public interface RationalNumber: RealNumber, Comparable<RationalNumber> {
      * @param radix The radix (base) for the digit sequence. Must be greater than 1.
      * @return A [RationalFlatInfiniteFormatter] representing the digit sequence.
      */
-    fun digitSequence(radix: IntegerNumber): RationalFlatInfiniteFormatter
+    public fun digitSequence(radix: IntegerNumber): RationalFlatInfiniteFormatter
 
     public companion object {
         /**
@@ -346,10 +314,6 @@ private fun RationalNumber.dec1(): RationalNumber = dec()
 private fun RationalNumber.inc1(): RationalNumber = inc()
 private fun RationalNumber.unaryPlus1(): RationalNumber = unaryPlus()
 private fun RationalNumber.unaryMinus1(): RationalNumber = unaryMinus()
-private fun RationalNumber.plus1(other: RationalNumber): RationalNumber = plus(other)
-private fun RationalNumber.minus1(other: RationalNumber): RationalNumber = minus(other)
-private fun RationalNumber.times1(other: RationalNumber): RationalNumber = times(other)
-private fun RationalNumber.div1(other: RationalNumber): RationalNumber = div(other)
 
 /**
  * Enumeration of formats for representing rational numbers as strings.
@@ -498,7 +462,7 @@ public data class RationalFlatPeriodicFormatter internal constructor(
      * @param showLeadingZeros Whether to show leading zeros in the integer part.
      * @return A string representation of the rational number in periodic notation.
      */
-    fun toString(separator: String, showLeadingZeros: Boolean = true): String = buildString {
+    public fun toString(separator: String, showLeadingZeros: Boolean = true): String = buildString {
         val radix = radix.toIntOrNull() ?: throw IllegalArgumentException("Radix $radix does not support toString")
         fun List<IntegerNumber>.joinDigitsToString() = joinToString("") { it.toString(radix) }
 

@@ -618,7 +618,7 @@ public fun RealNumber.absolute(): RealNumber = when (sign) {
  * @throws IllegalArgumentException if [exponent] is not positive or if the root of a negative number with even exponent is attempted.
  */
 context(cache: EvaluationCache)
-fun RationalNumber.root(exponent: IntegerNumber): RealNumber = root(
+public fun RationalNumber.root(exponent: IntegerNumber): RealNumber = root(
     exponent = exponent,
     sign = { sign },
     search = { expected, bounds, f -> binarySearch(expected, bounds, f) },
@@ -632,7 +632,7 @@ fun RationalNumber.root(exponent: IntegerNumber): RealNumber = root(
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun RationalNumber.pow(exponent: RationalNumber): RealNumber {
+public fun RationalNumber.pow(exponent: RationalNumber): RealNumber {
     if (exponent is IntegerNumber) return pow(exponent)
     if (this == zero) return pow(exponent.numerator)
     if (this < zero) return powOfNegative(exponent) { (-this).pow(exponent) }
@@ -651,7 +651,7 @@ private inline fun powOfNegative(exponent: RationalNumber, powOfAbsolute: () -> 
  * @return A new [RealNumber] representing the square of this number.
  */
 context(cache: EvaluationCache)
-fun RealNumber.square(): RealNumber = this * this
+public fun RealNumber.square(): RealNumber = this * this
 
 /**
  * Computes the [exponent]-th root of this [RealNumber].
@@ -661,7 +661,7 @@ fun RealNumber.square(): RealNumber = this * this
  * @throws IllegalArgumentException if [exponent] is not positive or if the root of a negative number with even exponent is attempted.
  */
 context(comp: Comparator<RealNumber>, cache: EvaluationCache)
-fun RealNumber.root(exponent: IntegerNumber): RealNumber = root(
+public fun RealNumber.root(exponent: IntegerNumber): RealNumber = root(
     exponent = exponent,
     sign = { sign },
     search = { expected, bounds, f -> reverseValue(expected, bounds, f) },
@@ -688,7 +688,7 @@ private fun <T: RealNumber> T.root(
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(comp: Comparator<RealNumber>, cache: EvaluationCache)
-fun RealNumber.pow(exponent: RationalNumber): RealNumber = when {
+public fun RealNumber.pow(exponent: RationalNumber): RealNumber = when {
     this is RationalNumber -> this.pow(exponent)
     exponent is IntegerNumber -> pow(exponent)
     else -> when (sign) {
@@ -707,7 +707,7 @@ fun RealNumber.pow(exponent: RationalNumber): RealNumber = when {
  * @throws IllegalArgumentException if [exponent] is negative or if this number is negative.
  */
 context(comp: Comparator<RealNumber>, cache: EvaluationCache)
-fun RealNumber.pow(exponent: RealNumber): RealNumber {
+public fun RealNumber.pow(exponent: RealNumber): RealNumber {
     if (exponent is RationalNumber) return pow(exponent)
     require(comp.compare(exponent, zero) >= 0) { "Power must be non-negative" }
     val baseSign = exactSignIfRational()
@@ -759,7 +759,7 @@ private fun RealNumber.exactSignIfRational(): Int =
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache, comp: Comparator<RealNumber>)
-fun Byte.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun Byte.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [UByte] to a real power [exponent].
@@ -768,7 +768,7 @@ fun Byte.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponen
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache, comp: Comparator<RealNumber>)
-fun UByte.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun UByte.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [Short] to a real power [exponent].
@@ -777,7 +777,7 @@ fun UByte.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(expone
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache, comp: Comparator<RealNumber>)
-fun Short.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun Short.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [UShort] to a real power [exponent].
@@ -786,7 +786,7 @@ fun Short.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(expone
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache, comp: Comparator<RealNumber>)
-fun UShort.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun UShort.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [Int] to a real power [exponent].
@@ -795,7 +795,7 @@ fun UShort.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(expon
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache, comp: Comparator<RealNumber>)
-fun Int.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun Int.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [UInt] to a real power [exponent].
@@ -804,7 +804,7 @@ fun Int.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache, comp: Comparator<RealNumber>)
-fun UInt.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun UInt.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [Long] to a real power [exponent].
@@ -813,7 +813,7 @@ fun UInt.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponen
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache, comp: Comparator<RealNumber>)
-fun Long.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun Long.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [Byte] to a rational power [exponent].
@@ -822,7 +822,7 @@ fun Long.pow(exponent: RealNumber): RealNumber = IntegerNumber(this).pow(exponen
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun Byte.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun Byte.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [UByte] to a rational power [exponent].
@@ -831,7 +831,7 @@ fun Byte.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exp
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun UByte.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun UByte.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [Short] to a rational power [exponent].
@@ -840,7 +840,7 @@ fun UByte.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(ex
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun Short.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun Short.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [UShort] to a rational power [exponent].
@@ -849,7 +849,7 @@ fun Short.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(ex
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun UShort.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun UShort.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [Int] to a rational power [exponent].
@@ -858,7 +858,7 @@ fun UShort.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(e
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun Int.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun Int.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [UInt] to a rational power [exponent].
@@ -867,7 +867,7 @@ fun Int.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(expo
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun UInt.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun UInt.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [Long] to a rational power [exponent].
@@ -876,7 +876,7 @@ fun UInt.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exp
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun Long.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
+public fun Long.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [ULong] to a rational power [exponent].
@@ -885,135 +885,7 @@ fun Long.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exp
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun ULong.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
-
-/**
- * Raises this [Byte] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-context(cache: EvaluationCache)
-fun Byte.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-/**
- * Raises this [Byte] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-fun Byte.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-
-/**
- * Raises this [UByte] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-context(cache: EvaluationCache)
-fun UByte.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-/**
- * Raises this [UByte] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-fun UByte.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-
-/**
- * Raises this [Short] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-context(cache: EvaluationCache)
-fun Short.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-/**
- * Raises this [Short] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-fun Short.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-
-/**
- * Raises this [UShort] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-context(cache: EvaluationCache)
-fun UShort.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-/**
- * Raises this [UShort] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-fun UShort.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-
-/**
- * Raises this [Int] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-context(cache: EvaluationCache)
-fun Int.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-/**
- * Raises this [Int] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-fun Int.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-
-/**
- * Raises this [UInt] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-context(cache: EvaluationCache)
-fun UInt.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-/**
- * Raises this [UInt] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-fun UInt.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-
-/**
- * Raises this [Long] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-context(cache: EvaluationCache)
-fun Long.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-/**
- * Raises this [Long] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-fun Long.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-
-/**
- * Raises this [ULong] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-context(cache: EvaluationCache)
-fun ULong.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
-/**
- * Raises this [ULong] to an integer power [exponent].
- *
- * @param exponent The integer exponent.
- * @return A [RationalNumber] representing this number raised to the [exponent] power.
- */
-fun ULong.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
+public fun ULong.pow(exponent: RationalNumber): RealNumber = IntegerNumber(this).pow(exponent)
 
 /**
  * Raises this [RealNumber] to a [Byte] power [exponent].
@@ -1022,7 +894,7 @@ fun ULong.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun RealNumber.pow(exponent: Byte): RealNumber = pow(IntegerNumber(exponent))
+public fun RealNumber.pow(exponent: Byte): RealNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RealNumber] to a [UByte] power [exponent].
@@ -1031,7 +903,7 @@ fun RealNumber.pow(exponent: Byte): RealNumber = pow(IntegerNumber(exponent))
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun RealNumber.pow(exponent: UByte): RealNumber = pow(IntegerNumber(exponent))
+public fun RealNumber.pow(exponent: UByte): RealNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RealNumber] to a [Short] power [exponent].
@@ -1040,7 +912,7 @@ fun RealNumber.pow(exponent: UByte): RealNumber = pow(IntegerNumber(exponent))
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun RealNumber.pow(exponent: Short): RealNumber = pow(IntegerNumber(exponent))
+public fun RealNumber.pow(exponent: Short): RealNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RealNumber] to a [UShort] power [exponent].
@@ -1049,7 +921,7 @@ fun RealNumber.pow(exponent: Short): RealNumber = pow(IntegerNumber(exponent))
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun RealNumber.pow(exponent: UShort): RealNumber = pow(IntegerNumber(exponent))
+public fun RealNumber.pow(exponent: UShort): RealNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RealNumber] to an [Int] power [exponent].
@@ -1058,7 +930,7 @@ fun RealNumber.pow(exponent: UShort): RealNumber = pow(IntegerNumber(exponent))
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun RealNumber.pow(exponent: Int): RealNumber = pow(IntegerNumber(exponent))
+public fun RealNumber.pow(exponent: Int): RealNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RealNumber] to a [UInt] power [exponent].
@@ -1067,7 +939,7 @@ fun RealNumber.pow(exponent: Int): RealNumber = pow(IntegerNumber(exponent))
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun RealNumber.pow(exponent: UInt): RealNumber = pow(IntegerNumber(exponent))
+public fun RealNumber.pow(exponent: UInt): RealNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RealNumber] to a [Long] power [exponent].
@@ -1076,7 +948,7 @@ fun RealNumber.pow(exponent: UInt): RealNumber = pow(IntegerNumber(exponent))
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun RealNumber.pow(exponent: Long): RealNumber = pow(IntegerNumber(exponent))
+public fun RealNumber.pow(exponent: Long): RealNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RealNumber] to a [ULong] power [exponent].
@@ -1085,7 +957,7 @@ fun RealNumber.pow(exponent: Long): RealNumber = pow(IntegerNumber(exponent))
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun RealNumber.pow(exponent: ULong): RealNumber = pow(IntegerNumber(exponent))
+public fun RealNumber.pow(exponent: ULong): RealNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RationalNumber] to a [Byte] power [exponent].
@@ -1093,8 +965,7 @@ fun RealNumber.pow(exponent: ULong): RealNumber = pow(IntegerNumber(exponent))
  * @param exponent The byte exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-context(cache: EvaluationCache)
-fun RationalNumber.pow(exponent: Byte): RationalNumber = pow(IntegerNumber(exponent))
+public fun RationalNumber.pow(exponent: Byte): RationalNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RationalNumber] to a [UByte] power [exponent].
@@ -1102,8 +973,7 @@ fun RationalNumber.pow(exponent: Byte): RationalNumber = pow(IntegerNumber(expon
  * @param exponent The unsigned byte exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-context(cache: EvaluationCache)
-fun RationalNumber.pow(exponent: UByte): RationalNumber = pow(IntegerNumber(exponent))
+public fun RationalNumber.pow(exponent: UByte): RationalNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RationalNumber] to a [Short] power [exponent].
@@ -1111,8 +981,7 @@ fun RationalNumber.pow(exponent: UByte): RationalNumber = pow(IntegerNumber(expo
  * @param exponent The short exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-context(cache: EvaluationCache)
-fun RationalNumber.pow(exponent: Short): RationalNumber = pow(IntegerNumber(exponent))
+public fun RationalNumber.pow(exponent: Short): RationalNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RationalNumber] to a [UShort] power [exponent].
@@ -1120,8 +989,7 @@ fun RationalNumber.pow(exponent: Short): RationalNumber = pow(IntegerNumber(expo
  * @param exponent The unsigned short exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-context(cache: EvaluationCache)
-fun RationalNumber.pow(exponent: UShort): RationalNumber = pow(IntegerNumber(exponent))
+public fun RationalNumber.pow(exponent: UShort): RationalNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RationalNumber] to an [Int] power [exponent].
@@ -1129,8 +997,7 @@ fun RationalNumber.pow(exponent: UShort): RationalNumber = pow(IntegerNumber(exp
  * @param exponent The int exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-context(cache: EvaluationCache)
-fun RationalNumber.pow(exponent: Int): RationalNumber = pow(IntegerNumber(exponent))
+public fun RationalNumber.pow(exponent: Int): RationalNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RationalNumber] to a [UInt] power [exponent].
@@ -1138,8 +1005,7 @@ fun RationalNumber.pow(exponent: Int): RationalNumber = pow(IntegerNumber(expone
  * @param exponent The unsigned int exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-context(cache: EvaluationCache)
-fun RationalNumber.pow(exponent: UInt): RationalNumber = pow(IntegerNumber(exponent))
+public fun RationalNumber.pow(exponent: UInt): RationalNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RationalNumber] to a [Long] power [exponent].
@@ -1147,8 +1013,7 @@ fun RationalNumber.pow(exponent: UInt): RationalNumber = pow(IntegerNumber(expon
  * @param exponent The long exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-context(cache: EvaluationCache)
-fun RationalNumber.pow(exponent: Long): RationalNumber = pow(IntegerNumber(exponent))
+public fun RationalNumber.pow(exponent: Long): RationalNumber = pow(IntegerNumber(exponent))
 
 /**
  * Raises this [RationalNumber] to a [ULong] power [exponent].
@@ -1156,69 +1021,68 @@ fun RationalNumber.pow(exponent: Long): RationalNumber = pow(IntegerNumber(expon
  * @param exponent The unsigned long exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-context(cache: EvaluationCache)
-fun RationalNumber.pow(exponent: ULong): RationalNumber = pow(IntegerNumber(exponent))
+public fun RationalNumber.pow(exponent: ULong): RationalNumber = pow(IntegerNumber(exponent))
 
 /**
- * Raises this [RationalNumber] to a [Byte] power [exponent].
+ * Raises this [Byte] to an integer power [exponent].
  *
- * @param exponent The byte exponent.
+ * @param exponent The integer exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-fun RationalNumber.pow(exponent: Byte): RationalNumber = pow(IntegerNumber(exponent))
+public fun Byte.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
 
 /**
- * Raises this [RationalNumber] to a [UByte] power [exponent].
+ * Raises this [UByte] to an integer power [exponent].
  *
- * @param exponent The unsigned byte exponent.
+ * @param exponent The integer exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-fun RationalNumber.pow(exponent: UByte): RationalNumber = pow(IntegerNumber(exponent))
+public fun UByte.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
 
 /**
- * Raises this [RationalNumber] to a [Short] power [exponent].
+ * Raises this [Short] to an integer power [exponent].
  *
- * @param exponent The short exponent.
+ * @param exponent The integer exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-fun RationalNumber.pow(exponent: Short): RationalNumber = pow(IntegerNumber(exponent))
+public fun Short.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
 
 /**
- * Raises this [RationalNumber] to a [UShort] power [exponent].
+ * Raises this [UShort] to an integer power [exponent].
  *
- * @param exponent The unsigned short exponent.
+ * @param exponent The integer exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-fun RationalNumber.pow(exponent: UShort): RationalNumber = pow(IntegerNumber(exponent))
+public fun UShort.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
 
 /**
- * Raises this [RationalNumber] to an [Int] power [exponent].
+ * Raises this [Int] to an integer power [exponent].
  *
- * @param exponent The int exponent.
+ * @param exponent The integer exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-fun RationalNumber.pow(exponent: Int): RationalNumber = pow(IntegerNumber(exponent))
+public fun Int.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
 
 /**
- * Raises this [RationalNumber] to a [UInt] power [exponent].
+ * Raises this [UInt] to an integer power [exponent].
  *
- * @param exponent The unsigned int exponent.
+ * @param exponent The integer exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-fun RationalNumber.pow(exponent: UInt): RationalNumber = pow(IntegerNumber(exponent))
+public fun UInt.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
 
 /**
- * Raises this [RationalNumber] to a [Long] power [exponent].
+ * Raises this [Long] to an integer power [exponent].
  *
- * @param exponent The long exponent.
+ * @param exponent The integer exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-fun RationalNumber.pow(exponent: Long): RationalNumber = pow(IntegerNumber(exponent))
+public fun Long.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
 
 /**
- * Raises this [RationalNumber] to a [ULong] power [exponent].
+ * Raises this [ULong] to an integer power [exponent].
  *
- * @param exponent The unsigned long exponent.
+ * @param exponent The integer exponent.
  * @return A [RationalNumber] representing this number raised to the [exponent] power.
  */
-fun RationalNumber.pow(exponent: ULong): RationalNumber = pow(IntegerNumber(exponent))
+public fun ULong.pow(exponent: IntegerNumber): RationalNumber = IntegerNumber(this).pow(exponent)
