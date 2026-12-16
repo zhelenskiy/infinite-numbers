@@ -35,6 +35,18 @@ class RealNumberExtensionsTest : AbstractRealNumberTest() {
 
     @OptIn(PotentiallyInfiniteRealNumberApi::class)
     @Test
+    fun incrementAndDecrementOfIrrational() = testImpl {
+        var incremented: RealNumber = e
+        incremented++
+        assertEquals(e + one, incremented)
+
+        var decremented: RealNumber = e
+        decremented--
+        assertEquals(e - one, decremented)
+    }
+
+    @OptIn(PotentiallyInfiniteRealNumberApi::class)
+    @Test
     fun signAndAbsolute() = testImpl {
         val neg: RealNumber = RationalNumber("-5")
         val pos: RealNumber = RationalNumber("7")

@@ -188,8 +188,8 @@ context(cache, comparator) {
 
 ## Building
 
-This project uses Amper for build configuration. Use the provided `amper` script to build the project:
+This project uses the Kotlin Toolchain (formerly Amper) for build configuration. Use the provided `kotlin` script to build the project:
 
 ```bash
-./amper test
+./kotlin test
 ```

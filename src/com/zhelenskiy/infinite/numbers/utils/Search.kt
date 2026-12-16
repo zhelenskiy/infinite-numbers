@@ -102,7 +102,7 @@ private data class SearchState(
  * @return A [RealNumber] representing the argument that produces the [expected] value, or `null` if not found and the exceeded border is inclusive.
  */
 context(cache: EvaluationCache)
-fun binarySearch(
+public fun binarySearch(
     expected: RationalNumber, bounds: AnyBounds = -Infinity..+Infinity, f: (RationalNumber) -> RationalNumber
 ): RealNumber? = context(naturalOrder<RationalNumber>()) {
     if (bounds.lowerBound is Inclusive && f(bounds.lowerBound.value) == expected) {
@@ -136,7 +136,7 @@ fun binarySearch(
  * @return A [RealNumber] representing the argument that produces the [expected] value, or `null` if not found and the exceeded border is inclusive.
  */
 context(cache: EvaluationCache, comp: Comparator<RealNumber>)
-fun search(
+public fun search(
     expected: RealNumber,
     bounds: AnyBounds = -Infinity..+Infinity,
     f: (RationalNumber) -> RealNumber
@@ -157,7 +157,7 @@ fun search(
  */
 @OptIn(PotentiallyInfiniteRealNumberApi::class)
 context(cache: EvaluationCache)
-fun reverseValue(
+public fun reverseValue(
     expected: RealNumber,
     bounds: AnyBounds = -Infinity..+Infinity,
     f: (RationalNumber) -> RealNumber
@@ -172,7 +172,7 @@ fun reverseValue(
  */
 @OptIn(PotentiallyInfiniteRealNumberApi::class)
 context(cache: EvaluationCache)
-fun ((RationalNumber) -> RealNumber).reverse(
+public fun ((RationalNumber) -> RealNumber).reverse(
     bounds: AnyBounds = -Infinity..+Infinity
 ): (RealNumber) -> RealNumber? = with(nonEqualRealNumberComparator()) {
     { expected: RealNumber -> searchImpl(bounds, expected, this@reverse) }

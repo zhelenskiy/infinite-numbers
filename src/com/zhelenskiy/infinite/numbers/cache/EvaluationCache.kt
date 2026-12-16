@@ -14,7 +14,7 @@ import com.zhelenskiy.infinite.numbers.rational.RationalNumber
  * reuse already computed segments instead of re‑evaluating the same prefixes
  * of a computation.
  */
-interface EvaluationCache {
+public interface EvaluationCache {
     /**
      * Observes the evaluation of a [RealNumber] and iterates over its approximations until it
      * finds the first [Segment] whose difference is strictly less than [maxDelta].
@@ -23,7 +23,7 @@ interface EvaluationCache {
      * @param maxDelta the exclusive maximum allowed difference; must be positive.
      * @return the first [Segment] with `diff < maxDelta`.
      */
-    fun observe(number: RealNumber, maxDelta: RationalNumber): Segment =
+    public fun observe(number: RealNumber, maxDelta: RationalNumber): Segment =
         observe(number).iterateUntilDifferenceLessThanDelta(maxDelta)
 
     /**
@@ -35,7 +35,7 @@ interface EvaluationCache {
      * @param number the [RealNumber] whose approximation sequence is requested.
      * @return a sequence of [Segment]s representing progressively tighter bounds.
      */
-    fun observe(number: RealNumber): Sequence<Segment>
+    public fun observe(number: RealNumber): Sequence<Segment>
 
     /**
      * An [EvaluationCache] implementation that performs no caching.
@@ -43,7 +43,7 @@ interface EvaluationCache {
      * It simply delegates to the underlying [RealNumber.observe] implementation,
      * which is marked with [CacheInternals] to discourage direct use by clients.
      */
-    object None : EvaluationCache {
+    public object None : EvaluationCache {
         @OptIn(CacheInternals::class)
         override fun observe(number: RealNumber): Sequence<Segment> = number.observe().asSequence()
     }
@@ -61,7 +61,7 @@ interface EvaluationCache {
  * @throws IllegalStateException if the sequence yields no elements satisfying the condition
  * or the sequence is empty.
  */
-fun Sequence<Segment>.iterateUntilDifferenceLessThanDelta(maxDelta: RationalNumber): Segment {
+public fun Sequence<Segment>.iterateUntilDifferenceLessThanDelta(maxDelta: RationalNumber): Segment {
     require(maxDelta > zero) { "Max delta must be positive: $maxDelta" }
     firstOrNull { it.diff < maxDelta }?.let { return it }
     throw IllegalStateException("No segment with diff < $maxDelta was produced")
@@ -74,4 +74,4 @@ fun Sequence<Segment>.iterateUntilDifferenceLessThanDelta(maxDelta: RationalNumb
  * inside cache implementations (i.e. within [EvaluationCache.observe]).
  */
 @RequiresOptIn("This function is internal, use it through EvaluationCache::observe")
-annotation class CacheInternals
+public annotation class CacheInternals
