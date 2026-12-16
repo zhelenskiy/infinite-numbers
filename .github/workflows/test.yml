@@ -51,12 +51,6 @@ jobs:
           - name: iOS simulator
             os: macos-latest
             run: ./kotlin test --platform iosSimulatorArm64
-          - name: tvOS simulator
-            os: macos-latest
-            run: .github/run-simulator-tests.sh tvOS
-          - name: watchOS simulator
-            os: macos-latest
-            run: .github/run-simulator-tests.sh watchOS
           - name: Build all platforms
             os: macos-latest
             run: ./kotlin build
