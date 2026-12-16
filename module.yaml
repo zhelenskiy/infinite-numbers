@@ -19,6 +19,18 @@ product:
     - linuxArm64
     - mingwX64
 
+description: Arbitrary-precision integer, rational and real numbers for Kotlin Multiplatform
+
+repositories:
+  - id: githubPackages
+    url: https://maven.pkg.github.com/zhelenskiy/infinite-numbers
+    publish: true
+    resolve: false
+    credentials:
+      file: github.properties
+      usernameKey: username
+      passwordKey: password
+
 dependencies:
   - $libs.bignum
   - $libs.kotlinx.atomicfu
@@ -28,6 +40,18 @@ settings:
   kotlin:
     version: 2.5.0
     freeCompilerArgs: [ -Xexplicit-api=strict ]
+  publishing:
+    enabled: true
+    group: com.zhelenskiy
+    artifactId: infinite-numbers
+    version: 0.1.0
+    publishSources: true
+    pom:
+      url: https://github.com/zhelenskiy/infinite-numbers
+      scm: https://github.com/zhelenskiy/infinite-numbers.git
+      licenses:
+        - name: Apache-2.0
+          url: https://www.apache.org/licenses/LICENSE-2.0.txt
 
 test-settings:
   kotlin:

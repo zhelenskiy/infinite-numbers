@@ -45,7 +45,60 @@ A Kotlin multiplatform library providing arbitrary-precision numeric types with 
 
 - JVM
 - Android
+- JS
+- Wasm (wasmJs, wasmWasi)
 - iOS (iosArm64, iosSimulatorArm64, iosX64)
+- macOS (macosArm64)
+- tvOS (tvosArm64, tvosSimulatorArm64)
+- watchOS (watchosArm64, watchosDeviceArm64, watchosSimulatorArm64)
+- Linux (linuxX64, linuxArm64)
+- Windows (mingwX64)
+
+## Installation
+
+The library is published to [GitHub Packages](https://github.com/zhelenskiy/infinite-numbers/packages) as `com.zhelenskiy:infinite-numbers`.
+GitHub requires authentication even for public packages, so you need a
+[personal access token (classic)](https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages#authenticating-to-github-packages)
+with the `read:packages` scope.
+
+### Kotlin Toolchain
+
+Add this to `module.yaml`:
+
+```yaml
+repositories:
+  - id: infiniteNumbers
+    url: https://maven.pkg.github.com/zhelenskiy/infinite-numbers
+    credentials:
+      file: github.properties
+      usernameKey: username
+      passwordKey: password
+
+dependencies:
+  - com.zhelenskiy:infinite-numbers:0.1.0
+```
+
+Put `username=<GitHub login>` and `password=<token>` into `github.properties`, and do not commit that file.
+
+### Gradle
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven("https://maven.pkg.github.com/zhelenskiy/infinite-numbers") {
+        credentials {
+            username = providers.gradleProperty("gpr.user").get()
+            password = providers.gradleProperty("gpr.key").get()
+        }
+    }
+}
+
+dependencies {
+    implementation("com.zhelenskiy:infinite-numbers:0.1.0")
+}
+```
+
+Put `gpr.user` and `gpr.key` into `~/.gradle/gradle.properties`.
 
 ## Usage
 
@@ -188,8 +241,27 @@ context(cache, comparator) {
 
 ## Building
 
-This project uses the Kotlin Toolchain (formerly Amper) for build configuration. Use the provided `kotlin` script to build the project:
+This project uses the [Kotlin Toolchain](https://kotlin-toolchain.org) (formerly Amper). Use the provided `kotlin` script (`kotlin.bat` on Windows):
 
 ```bash
-./kotlin test
+./kotlin build                       # build all platforms
+./kotlin test --platform jvm         # run the tests on the JVM
+./kotlin test --platform macosArm64  # or natively: macosArm64, linuxX64, mingwX64
 ```
+
+The Wasm tests run in Node.js:
+
+```bash
+./kotlin build --platform wasmJs --platform wasmWasi
+node .github/run-wasm-tests.mjs wasmJs wasmWasi
+```
+
+Avoid `./kotlin test` without `--platform`. It also starts the browser runner for wasmJs, which stops after 30 seconds
+and, if a parent directory contains a `package.json`, installs its npm packages there.
+
+## Releasing
+
+1. Set the new version in `settings.publishing.version` in `module.yaml` and in the installation instructions above.
+2. Commit and push the change, then push a matching tag, for example `git tag v0.1.0 && git push origin v0.1.0`.
+
+GitHub Actions then runs the tests and publishes all platforms to GitHub Packages.
