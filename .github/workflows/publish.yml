@@ -1,0 +1,46 @@
+name: Publish
+
+# Publishes to GitHub Packages when a version tag such as v0.1.0 is pushed
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  KOTLIN_CLI_NO_WELCOME_BANNER: 1
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the tag matches the version in module.yaml
+        run: |
+          version=$(sed -n '/^  publishing:/,/^  [a-z]/s/^    version: *//p' module.yaml)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version '$version' in module.yaml"
+            exit 1
+          fi
+
+  test:
+    needs: check-version
+    uses: ./.github/workflows/test.yml
+
+  publish:
+    needs: test
+    # All targets, including the Apple ones, are published from one host
+    runs-on: macos-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Write credentials
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf 'username=%s\npassword=%s\n' "$GITHUB_ACTOR" "$GITHUB_TOKEN" > github.properties
+      - run: ./kotlin publish githubPackages

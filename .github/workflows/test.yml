@@ -1,0 +1,60 @@
+name: Test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  KOTLIN_CLI_NO_WELCOME_BANNER: 1
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: JVM
+            os: ubuntu-latest
+            run: ./kotlin test --platform jvm
+          - name: Linux x64
+            os: ubuntu-latest
+            run: ./kotlin test --platform linuxX64
+          - name: Wasm
+            os: ubuntu-latest
+            run: |
+              ./kotlin build --platform wasmJs --platform wasmWasi
+              node .github/run-wasm-tests.mjs wasmJs wasmWasi
+          - name: Windows x64
+            os: windows-latest
+            run: ./kotlin.bat test --platform mingwX64
+          - name: macOS arm64
+            os: macos-latest
+            run: ./kotlin test --platform macosArm64
+          - name: Build all platforms
+            os: macos-latest
+            run: ./kotlin build
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        if: matrix.name == 'Wasm'
+        with:
+          node-version: 26
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/JetBrains/Kotlin
+            ~/Library/Caches/JetBrains/Kotlin
+            ~/AppData/Local/JetBrains/Kotlin
+            ~/.konan
+          key: kotlin-${{ matrix.name }}-${{ hashFiles('kotlin', 'module.yaml', 'gradle/libs.versions.toml') }}
+          restore-keys: kotlin-${{ matrix.name }}-
+      - run: ${{ matrix.run }}
