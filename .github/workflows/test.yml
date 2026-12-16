@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request replaces its previous run
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   KOTLIN_CLI_NO_WELCOME_BANNER: 1
 
@@ -48,10 +53,10 @@ jobs:
             run: ./kotlin test --platform iosSimulatorArm64
           - name: tvOS simulator
             os: macos-latest
-            run: ./kotlin test --platform tvosSimulatorArm64
+            run: .github/run-simulator-tests.sh tvOS
           - name: watchOS simulator
             os: macos-latest
-            run: ./kotlin test --platform watchosSimulatorArm64
+            run: .github/run-simulator-tests.sh watchOS
           - name: Build all platforms
             os: macos-latest
             run: ./kotlin build
