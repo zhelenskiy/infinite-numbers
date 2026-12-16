@@ -246,14 +246,15 @@ This project uses the [Kotlin Toolchain](https://kotlin-toolchain.org) (formerly
 ```bash
 ./kotlin build                       # build all platforms
 ./kotlin test --platform jvm         # run the tests on the JVM
-./kotlin test --platform macosArm64  # or natively: macosArm64, linuxX64, mingwX64
+./kotlin test --platform macosArm64  # or another platform: android, iosSimulatorArm64, linuxX64, mingwX64, ...
 ```
 
-The Wasm tests run in Node.js:
+The JS and Wasm tests run in Node.js:
 
 ```bash
+./kotlin task :infinite-numbers:linkJsTest
 ./kotlin build --platform wasmJs --platform wasmWasi
-node .github/run-wasm-tests.mjs wasmJs wasmWasi
+node .github/run-web-tests.mjs js wasmJs wasmWasi
 ```
 
 Avoid `./kotlin test` without `--platform`. It also starts the browser runner for wasmJs, which stops after 30 seconds
