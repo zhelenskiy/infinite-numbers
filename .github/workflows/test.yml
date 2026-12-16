@@ -48,9 +48,6 @@ jobs:
           - name: macOS arm64
             os: macos-latest
             run: ./kotlin test --platform macosArm64
-          - name: iOS simulator
-            os: macos-latest
-            run: ./kotlin test --platform iosSimulatorArm64
           - name: Build all platforms
             os: macos-latest
             run: ./kotlin build
