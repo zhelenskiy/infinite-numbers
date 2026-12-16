@@ -90,14 +90,15 @@ class RealNumberExtensionsTest : AbstractRealNumberTest() {
 
     @OptIn(PotentiallyInfiniteRealNumberApi::class)
     @Test
-    fun naturalLogAndLog() = testImpl(precision = 2) {
+    fun naturalLogAndLog() = testImpl(precision = 50) {
+        val digits = IntegerNumber(50)
         val hundred = RationalNumber("100")
-        assertEquals(two / 3, log(hundred, IntegerNumber(1000)).roundToRationalNumber(fractionDigitsCount = IntegerNumber(3)))
-        assertEquals(two, log(hundred, ten).roundToRationalNumber(fractionDigitsCount = IntegerNumber(3)))
-        assertEquals(-two, log(1 / hundred, ten).roundToRationalNumber(fractionDigitsCount = two))
+        assertEquals(two / 3, log(hundred, IntegerNumber(1000)).roundToRationalNumber(fractionDigitsCount = digits))
+        assertEquals(two, log(hundred, ten).roundToRationalNumber(fractionDigitsCount = digits))
+        assertEquals(-two, log(1 / hundred, ten).roundToRationalNumber(fractionDigitsCount = digits))
 
-        assertEquals(one, ln(e).roundToRationalNumber(fractionDigitsCount = one))
-        assertEquals(two, ln(e * e).roundToRationalNumber(fractionDigitsCount = one))
-        assertEquals(-one, ln(1 / e).roundToRationalNumber(fractionDigitsCount = one))
+        assertEquals(one, ln(e).roundToRationalNumber(fractionDigitsCount = digits))
+        assertEquals(two, ln(e * e).roundToRationalNumber(fractionDigitsCount = digits))
+        assertEquals(-one, ln(1 / e).roundToRationalNumber(fractionDigitsCount = digits))
     }
 }

@@ -632,7 +632,18 @@ fun RationalNumber.root(exponent: IntegerNumber): RealNumber = root(
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(cache: EvaluationCache)
-fun RationalNumber.pow(exponent: RationalNumber): RealNumber = pow(exponent.numerator).root(exponent.denominator)
+fun RationalNumber.pow(exponent: RationalNumber): RealNumber {
+    if (exponent is IntegerNumber) return pow(exponent)
+    if (this == zero) return pow(exponent.numerator)
+    if (this < zero) return powOfNegative(exponent) { (-this).pow(exponent) }
+    return rationalRootOrNull(exponent.denominator)?.pow(exponent.numerator) ?: powOfPositive(this, exponent)
+}
+
+context(cache: EvaluationCache)
+private inline fun powOfNegative(exponent: RationalNumber, powOfAbsolute: () -> RealNumber): RealNumber {
+    require(exponent.denominator % 2 != zero) { "Root of negative number is not defined" }
+    return if (exponent.numerator % 2 == zero) powOfAbsolute() else -powOfAbsolute()
+}
 
 /**
  * Computes the square of this [RealNumber].
@@ -677,7 +688,16 @@ private fun <T: RealNumber> T.root(
  * @return A [RealNumber] representing this number raised to the [exponent] power.
  */
 context(comp: Comparator<RealNumber>, cache: EvaluationCache)
-fun RealNumber.pow(exponent: RationalNumber): RealNumber = pow(exponent.numerator).root(exponent.denominator)
+fun RealNumber.pow(exponent: RationalNumber): RealNumber = when {
+    this is RationalNumber -> this.pow(exponent)
+    exponent is IntegerNumber -> pow(exponent)
+    else -> when (sign) {
+        1 -> powOfPositive(this, exponent)
+        -1 -> powOfNegative(exponent) { powOfPositive(-this, exponent) }
+        // Too close to zero for the comparator to determine the sign
+        else -> pow(exponent.numerator).root(exponent.denominator)
+    }
+}
 
 /**
  * Raises this [RealNumber] to a real power [exponent].
@@ -690,8 +710,9 @@ context(comp: Comparator<RealNumber>, cache: EvaluationCache)
 fun RealNumber.pow(exponent: RealNumber): RealNumber {
     if (exponent is RationalNumber) return pow(exponent)
     require(comp.compare(exponent, zero) >= 0) { "Power must be non-negative" }
-    require(comp.compare(this, zero) >= 0) { "Base must be non-negative"}
-    return limitMonotonic(this, exponent) { a, b -> a.pow(b) }
+    val baseSign = exactSignIfRational()
+    require(baseSign >= 0) { "Base must be non-negative" }
+    return if (baseSign > 0) powOfPositive(this, exponent) else limitMonotonic(this, exponent) { a, b -> a.pow(b) }
 }
 
 /**
@@ -702,21 +723,34 @@ fun RealNumber.pow(exponent: RealNumber): RealNumber {
  * @throws IllegalArgumentException if [x] is not positive.
  */
 context(comp: Comparator<RealNumber>, cache: EvaluationCache)
-public fun ln(x: RealNumber): RealNumber = log(x, e)
+public fun ln(x: RealNumber): RealNumber {
+    require(x.exactSignIfRational() > 0) { "Logarithm argument must be positive" }
+    return lnOfPositive(x)
+}
 
 /**
  * Computes the logarithm of [x] with the specified [base].
  *
  * @param x The real number. Must be positive.
- * @param base The logarithm base.
+ * @param base The logarithm base. Must be positive and not equal to 1.
  * @return A [RealNumber] representing the logarithm of [x] in the given [base].
- * @throws IllegalArgumentException if [x] is not positive.
+ * @throws IllegalArgumentException if [x] or [base] is not positive or if [base] equals 1.
  */
 context(comp: Comparator<RealNumber>, cache: EvaluationCache)
 public fun log(x: RealNumber, base: RealNumber): RealNumber {
-    require(comp.compare(x, zero) > 0) { "Logarithm argument must be positive" }
-    return search(x) { base.pow(it) }!!
+    require(x.exactSignIfRational() > 0) { "Logarithm argument must be positive" }
+    require(base.exactSignIfRational() > 0) { "Logarithm base must be positive" }
+    val isBaseOne = if (base is RationalNumber) base == one else comp.compare(base, one) == 0
+    require(!isBaseOne) { "Logarithm base must not be equal to 1" }
+    return logOfPositive(x, base)
 }
+
+/**
+ * Unlike [RealNumber.sign], does not treat small non-zero rational numbers as zeros when the comparator is approximate.
+ */
+context(comp: Comparator<RealNumber>)
+private fun RealNumber.exactSignIfRational(): Int =
+    if (this is RationalNumber) numerator.compareTo(zero).sign else sign
 
 /**
  * Raises this [Byte] to a real power [exponent].

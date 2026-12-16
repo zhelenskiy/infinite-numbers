@@ -78,8 +78,11 @@ public class SeriesTest : AbstractRealNumberTest() {
 
     @OptIn(PotentiallyInfiniteRealNumberApi::class)
     @Test
-    fun ePowE() = testImpl {
+    fun ePowE() = testImpl(precision = 50) {
         val ePowE = limit(e) { it.pow(it) }
-        assertEquals(RationalNumber("15.15"), ePowE.roundToRationalNumber(fractionDigitsCount = two))
+        assertEquals(
+            RationalNumber("15.15426224147926418976043027262991190552854853685614"),
+            ePowE.roundToRationalNumber(fractionDigitsCount = IntegerNumber(50)),
+        )
     }
 }

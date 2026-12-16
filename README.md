@@ -14,7 +14,7 @@ A Kotlin multiplatform library providing arbitrary-precision numeric types with 
 
 - **Basic operations**: Addition, subtraction, multiplication, division
 - **Powers and roots**: `pow()`, `root()`, `square()`
-- **Logarithms**: `ln()`, `log()` with custom base
+- **Exponents and logarithms**: `exp()`, `ln()`, `log()` with custom base
 - **Comparison**: Full ordering support for rational numbers and approximate ordering support for other real numbers
 
 ### Mathematical Constants
@@ -134,9 +134,9 @@ context(SimpleEvaluationCache(), RealNumberComparator) {
 
     // Combine constants: e^π rounded to 20 digits
     val ePowerPi = e.pow(pi)
-    val ePowerPiRounded = ePowerPi.roundToRationalNumber(fractionDigitsCount = zero)
+    val ePowerPiRounded = ePowerPi.roundToRationalNumber(fractionDigitsCount = IntegerNumber(20))
     println(ePowerPiRounded.toString(FractionFormat.DOT))
-    // Output: 23
+    // Output: 23.14069263277926900573
 
     // Compute π + e rounded to 20 digits
     val piPlusE = pi + e
