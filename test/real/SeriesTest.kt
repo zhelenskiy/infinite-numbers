@@ -10,10 +10,6 @@ import com.zhelenskiy.infinite.numbers.rational.IntegerNumber.Companion.zero
 import com.zhelenskiy.infinite.numbers.rational.RationalNumber
 import com.zhelenskiy.infinite.numbers.rational.invoke
 import com.zhelenskiy.infinite.numbers.utils.*
-import java.io.File
-import kotlin.io.path.absolute
-import kotlin.io.path.div
-import kotlin.io.path.readText
 import kotlin.test.Test
 
 public class SeriesTest : AbstractRealNumberTest() {
@@ -45,10 +41,8 @@ public class SeriesTest : AbstractRealNumberTest() {
         assertEquals(zero, piSeries.product { two.pow(-it) * 4 })
     }
 
-    val resourcePath = File("").toPath().absolute() / "testResources"
-    val realPi by lazy { (resourcePath / "piDigits.txt").readText() }
-    val realE by lazy { (resourcePath / "eDigits.txt").readText() }
-
+    private val realPi = "3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493038196"
+    private val realE = "2.71828182845904523536028747135266249775724709369995957496696762772407663035354759457138217852516642742746639193200305992181741359662904357290033429526059563073813232862794349076323382988075319525101901"
 
     @OptIn(PotentiallyInfiniteRealNumberApi::class)
     @Test
