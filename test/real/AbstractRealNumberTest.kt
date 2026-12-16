@@ -13,7 +13,6 @@ import com.zhelenskiy.infinite.numbers.utils.roundToRationalNumber
 import com.zhelenskiy.infinite.numbers.utils.invoke
 import com.zhelenskiy.infinite.numbers.utils.pow
 import com.zhelenskiy.infinite.numbers.utils.realNumberApproximateComparator
-import java.util.Comparator.nullsFirst
 import kotlin.test.assertEquals
 
 abstract class AbstractRealNumberTest {

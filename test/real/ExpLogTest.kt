@@ -13,8 +13,6 @@ import com.zhelenskiy.infinite.numbers.rational.RationalNumber
 import com.zhelenskiy.infinite.numbers.rational.invoke
 import com.zhelenskiy.infinite.numbers.utils.*
 import com.zhelenskiy.infinite.numbers.utils.invoke
-import java.math.BigDecimal
-import java.math.MathContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -67,8 +65,8 @@ class ExpLogTest : AbstractRealNumberTest() {
         }
     }
 
-    private fun RationalNumber.toDouble() =
-        BigDecimal(numerator.toString()).divide(BigDecimal(denominator.toString()), MathContext.DECIMAL64).toDouble()
+    /** Works only for finite decimal fractions, e.g. for rounded numbers. */
+    private fun RationalNumber.toDouble() = toString(FractionFormat.DOT).toDouble()
 
     @Test
     fun segmentsContainExactValue() = testImpl {
